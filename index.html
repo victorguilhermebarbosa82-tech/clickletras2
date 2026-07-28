@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Click Letras - Site interativo de alfabetização para crianças aprenderem as letras do alfabeto de forma divertida com jogos, sons e animações.">
+  <meta name="keywords" content="alfabetização, letras, alfabeto, educação infantil, aprender a ler, Click Letras">
+  <meta name="author" content="Click Letras">
+  <title>Click Letras - Aprenda o Alfabeto Brincando!</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="startup.css">
+</head>
+
+<body>
+
+  <!-- Startup Flow (Splash & Login) -->
+  <div id="startup-flow" class="startup-flow">
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen" style="display: none;">
+      
+      <!-- Sky & Background Elements -->
+      <div class="splash-sky">
+        <div class="splash-cloud cloud-1">☁️</div>
+        <div class="splash-cloud cloud-2">☁️</div>
+        <div class="splash-cloud cloud-3">☁️</div>
+        <div class="splash-bird bird-1">🕊️</div>
+        <div class="splash-bird bird-2">🕊️</div>
+      </div>
+
+      <!-- Road Perspective -->
+      <div class="splash-road-container">
+        <div class="splash-road"></div>
+      </div>
+
+      <!-- Magic Elements along the road -->
+      <div class="splash-magic-elements" id="splash-magic-elements">
+        <span class="magic-el m-left" style="--d: 0s;">A</span>
+        <span class="magic-el m-right" style="--d: 0.5s;">🎈</span>
+        <span class="magic-el m-left" style="--d: 1s;">B</span>
+        <span class="magic-el m-right" style="--d: 1.2s;">🦋</span>
+        <span class="magic-el m-left" style="--d: 1.8s;">C</span>
+        <span class="magic-el m-right" style="--d: 2.2s;">⭐</span>
+        <span class="magic-el m-left" style="--d: 2.6s;">🦊</span>
+        <span class="magic-el m-right" style="--d: 3.0s;">🐸</span>
+      </div>
+
+      <!-- Center Logo (Appears at end) -->
+      <div class="splash-logo-container" id="splash-logo-container">
+        <div class="splash-logo-glow"></div>
+        <div class="splash-title">
+          <span class="title-word">
+            <span class="splash-letter lt-c1" style="--l-idx: 0">C</span><span class="splash-letter lt-l1" style="--l-idx: 1">l</span><span class="splash-letter lt-i1" style="--l-idx: 2">i</span><span class="splash-letter lt-c2" style="--l-idx: 3">c</span><span class="splash-letter lt-k1" style="--l-idx: 4">k</span>
+          </span>
+          <span class="title-word">
+            <span class="splash-letter lt-L1" style="--l-idx: 5">L</span><span class="splash-letter lt-e1" style="--l-idx: 6">e</span><span class="splash-letter lt-t1" style="--l-idx: 7">t</span><span class="splash-letter lt-r1" style="--l-idx: 8">r</span><span class="splash-letter lt-a1" style="--l-idx: 9">a</span><span class="splash-letter lt-s1" style="--l-idx: 10">s</span>
+          </span>
+        </div>
+      </div>
+      
+    </div>
+
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen" style="display: none;">
+      <div class="login-background-decor">
+        <span class="login-bg-el bg-el-1">🎈</span>
+        <span class="login-bg-el bg-el-2">⭐</span>
+        <span class="login-bg-el bg-el-3">✏️</span>
+        <span class="login-bg-el bg-el-4">🎨</span>
+        <span class="login-bg-el bg-el-5">☁️</span>
+      </div>
+
+      <div class="login-card">
+        <div class="login-mascot" id="login-mascot">🦊</div>
+        <h2>Qual é o seu nome?</h2>
+        <p>Digite seu nome para começarmos a nossa aventura! 🌟</p>
+        <div class="login-input-container">
+          <input type="text" id="login-name-input" placeholder="Escreva seu nome aqui..." maxlength="20" autocomplete="off" spellcheck="false">
+          <span class="login-input-sparkle">✨</span>
+        </div>
+        <button id="btn-login" disabled>Entrar 🚀</button>
+      </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen" style="display: none;">
+      <div id="welcome-balloons" class="welcome-balloons"></div>
+      <div class="welcome-card">
+        <div class="welcome-mascot">🎉</div>
+        <h2 id="welcome-message">Olá! Que bom te ver! Vamos aprender brincando?</h2>
+        <div class="welcome-subtitle">Preparando um mundo de diversão para você... 🌈</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="bg-animated">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Ludic Background -->
+  <div class="ludic-background" id="ludic-background"></div>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="header">
+      <a class="logo" href="#" id="logo" title="Click Letras - Voltar ao Início">
+        <video class="logo-video header-video" autoplay muted loop playsinline poster="logo.png">
+          <source src="video (2).mp4" type="video/mp4">
+          <img src="logo.png" alt="Click Letras Logo" class="logo-video header-video">
+        </video>
+        <span class="logo-text"><span class="lt-c1">C</span><span class="lt-l1">l</span><span class="lt-i1">i</span><span class="lt-c2">c</span><span class="lt-k1">k</span> <span class="lt-L1">L</span><span class="lt-e1">e</span><span class="lt-t1">t</span><span class="lt-r1">r</span><span class="lt-a1">a</span><span class="lt-s1">s</span></span>
+      </a>
+
+      <nav class="nav-tabs" id="nav-tabs" style="display:none">
+        <button class="nav-tab active" data-section="alfabeto" id="nav-alfabeto">🔤 Alfabeto</button>
+        <button class="nav-tab" data-section="palavras" id="nav-palavras">📝 Palavras</button>
+        <button class="nav-tab" data-section="quiz" id="nav-quiz">🎯 Quiz</button>
+        <button class="nav-tab" data-section="silabas" id="nav-silabas">🧩 Sílabas</button>
+        <button class="nav-tab" data-section="complete" id="nav-complete">🖼️ Complete!</button>
+        <button class="nav-tab" data-section="meu-nome" id="nav-meu-nome">👤 Meu Nome</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="score-display">
+          <span class="score-icon">⭐</span>
+          <span class="score-value" id="score-value">0</span>
+        </div>
+        <button class="btn-theme-toggle" id="btn-theme-toggle" title="Alternar Tema">☀️</button>
+        <button class="btn-settings" id="btn-settings" title="Configurações de Voz">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <h1 class="hero-title">
+        Aprenda <span class="gradient-text">Brincando!</span>
+      </h1>
+      <p class="hero-subtitle">
+        Escolha uma categoria e comece a aprender de forma divertida! 🎉
+      </p>
+
+      <!-- Category Hub -->
+      <div class="category-hub" id="category-hub">
+        <div class="category-card" id="category-portugues" data-category="portugues">
+          <div class="category-card-glow cat-pt"></div>
+          <div class="category-icon">📚</div>
+          <h3 class="category-title cat-pt-text">Português</h3>
+          <p class="category-desc">📚 Vamos brincar com as letrinhas?</p>
+          <div class="category-badges">
+            <span class="cat-badge">🔤 Alfabeto</span>
+            <span class="cat-badge">📝 Palavras</span>
+            <span class="cat-badge">🎯 Quiz</span>
+            <span class="cat-badge">🧩 Sílabas</span>
+            <span class="cat-badge">🖼️ Complete</span>
+            <span class="cat-badge">👤 Meu Nome</span>
+          </div>
+        </div>
+        <div class="category-card" id="category-matematica" data-category="matematica">
+          <div class="category-card-glow cat-mat"></div>
+          <div class="category-icon">🔢</div>
+          <h3 class="category-title cat-mat-text">Matemática</h3>
+          <p class="category-desc">🔢 Vamos brincar com os números?</p>
+          <div class="category-badges">
+            <span class="cat-badge">➕ Adição</span>
+            <span class="cat-badge">➖ Subtração</span>
+            <span class="cat-badge">✖️ Multiplicação</span>
+            <span class="cat-badge">➗ Divisão</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alfabeto Section -->
+    <section class="section" id="section-alfabeto">
+      <h2 class="section-title">🔤 Alfabeto Completo</h2>
+      <p class="section-desc">Clique em cada letra para descobrir uma palavra e ouvir o som!</p>
+      <div class="alphabet-grid" id="alphabet-grid"></div>
+    </section>
+
+    <!-- Palavras Section -->
+    <section class="section" id="section-palavras">
+      <h2 class="section-title">📝 Explorando Palavras</h2>
+      <p class="section-desc">Clique nas palavras para ouvir a pronúncia e ver as letras destacadas!</p>
+      <div class="words-grid" id="words-grid"></div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section" id="section-quiz">
+      <h2 class="section-title">🎯 Quiz das Letras</h2>
+      <p class="section-desc">Descubra qual letra começa cada palavra!</p>
+
+      <div class="quiz-container">
+        <div class="quiz-progress" id="quiz-progress"></div>
+
+        <div class="quiz-card" id="quiz-card">
+          <p class="quiz-prompt">Qual é a primeira letra?</p>
+          <div class="quiz-emoji-display" id="quiz-emoji-display">🐝</div>
+          <div class="quiz-word-display" id="quiz-word-display">Abelha</div>
+          <p class="quiz-hint" id="quiz-hint">Qual letra começa "Abelha"?</p>
+        </div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+
+        <div class="quiz-result" id="quiz-result">
+          <div class="result-emoji" id="result-emoji">🏆</div>
+          <h3 class="result-title" id="result-title">Parabéns!</h3>
+          <p class="result-score" id="result-score">Você acertou X de Y</p>
+          <button class="btn-restart" id="btn-restart">🔄 Jogar Novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SÍLABAS SECTION ===== -->
+    <section class="section" id="section-silabas">
+      <h2 class="section-title">🧩 Arraste as Sílabas!</h2>
+      <p class="section-desc">Arraste as sílabas e monte a palavra na ordem certa!</p>
+
+      <!-- Word Selector -->
+      <div class="silabas-word-selector" id="silabas-word-selector">
+        <button class="silaba-word-btn active" data-word="0" id="silaba-word-btn-0">🏠 CASA</button>
+        <button class="silaba-word-btn" data-word="1" id="silaba-word-btn-1">🎂 BOLO</button>
+        <button class="silaba-word-btn" data-word="2" id="silaba-word-btn-2">🦆 PATO</button>
+        <button class="silaba-word-btn" data-word="3" id="silaba-word-btn-3">🌙 LUA</button>
+        <button class="silaba-word-btn" data-word="4" id="silaba-word-btn-4">🚂 TREM</button>
+        <button class="silaba-word-btn" data-word="5" id="silaba-word-btn-5">🐢 TATU</button>
+      </div>
+
+      <!-- Main Activity Area -->
+      <div class="silabas-activity" id="silabas-activity">
+
+        <!-- Animated Illustration -->
+        <div class="silabas-illustration" id="silabas-illustration">
+          <!-- Illustrations injected by JS -->
+        </div>
+
+        <!-- Drop Zone: assemble word -->
+        <div class="silabas-drop-area">
+          <p class="silabas-instruction">Solte as sílabas aqui na ordem certa 👇</p>
+          <div class="silabas-drop-zone" id="silabas-drop-zone"></div>
+        </div>
+
+        <!-- Syllable Bank -->
+        <div class="silabas-bank-area">
+          <p class="silabas-instruction">Sílabas disponíveis:</p>
+          <div class="silabas-bank" id="silabas-bank"></div>
+        </div>
+
+        <!-- Feedback / Success -->
+        <div class="silabas-feedback" id="silabas-feedback"></div>
+
+        <!-- Controls -->
+        <div class="silabas-controls">
+          <button class="silabas-btn-reset" id="silabas-btn-reset">🔄 Embaralhar</button>
+          <button class="silabas-btn-hint" id="silabas-btn-hint">💡 Dica</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPLETE A PALAVRA SECTION ===== -->
+    <section class="section" id="section-complete">
+      <h2 class="section-title">🖼️ Complete a Palavra!</h2>
+      <p class="section-desc">Veja a imagem e escolha a letra que está faltando!</p>
+
+      <div class="cp-container" id="cp-container">
+
+        <!-- Progress Bar & Score -->
+        <div class="cp-header">
+          <div class="cp-progress-bar">
+            <div class="cp-progress-fill" id="cp-progress-fill"></div>
+          </div>
+          <div class="cp-counter" id="cp-counter">1 / 10</div>
+        </div>
+
+        <!-- Game Card -->
+        <div class="cp-card" id="cp-card">
+          <!-- Image Display -->
+          <div class="cp-image-area" id="cp-image-area">
+            <div class="cp-emoji-scene" id="cp-emoji-scene"></div>
+          </div>
+
+          <!-- Masked Word -->
+          <div class="cp-word-area" id="cp-word-area">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Letter Options -->
+          <div class="cp-options" id="cp-options">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Inline Feedback -->
+          <div class="cp-feedback" id="cp-feedback"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="cp-result" id="cp-result">
+          <div class="cp-result-emoji" id="cp-result-emoji">🏆</div>
+          <h3 class="cp-result-title" id="cp-result-title">Incrível!</h3>
+          <p class="cp-result-score" id="cp-result-score">Você acertou 8 de 10</p>
+          <div class="cp-result-stars" id="cp-result-stars">⭐⭐⭐</div>
+          <button class="cp-btn-restart" id="cp-btn-restart">🔄 Jogar Novamente</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== MEU NOME SECTION ===== -->
+    <section class="section" id="section-meu-nome">
+      <h2 class="section-title">👤 Meu Nome</h2>
+      <p class="section-desc">Digite seu nome e descubra as vogais que ele tem!</p>
+
+      <!-- Step 1: Name Input -->
+      <div class="nome-step" id="nome-step-input">
+        <div class="nome-input-card">
+          <div class="nome-mascot" id="nome-mascot">🦊</div>
+          <h3 class="nome-input-title">Qual é o seu nome?</h3>
+          <p class="nome-input-subtitle">Digite abaixo para começar a brincadeira!</p>
+          <div class="nome-input-wrapper">
+            <input type="text" id="nome-input" class="nome-input-field" placeholder="Escreva seu nome aqui..."
+              maxlength="30" autocomplete="off" spellcheck="false">
+            <div class="nome-input-letters" id="nome-input-preview"></div>
+          </div>
+          <button class="nome-btn-confirmar" id="nome-btn-confirmar" disabled>
+            ✅ Confirmar!
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Vowel Activity -->
+      <div class="nome-step" id="nome-step-vogais" style="display:none">
+        <div class="nome-activity-card">
+          <div class="nome-greeting" id="nome-greeting">Olá, <span id="nome-display-name">Ana</span>! 👋</div>
+
+          <div class="nome-letters-display" id="nome-letters-display"></div>
+
+          <div class="nome-question">
+            <p class="nome-question-text">Quais <span class="highlight-vowel">vogais</span> existem no seu nome?</p>
+            <p class="nome-question-hint">Selecione apenas as que aparecem!</p>
+          </div>
+
+          <div class="nome-vogais-container" id="nome-vogais-container">
+            <button class="vogal-btn" id="vogal-A" data-vogal="A">A</button>
+            <button class="vogal-btn" id="vogal-E" data-vogal="E">E</button>
+            <button class="vogal-btn" id="vogal-I" data-vogal="I">I</button>
+            <button class="vogal-btn" id="vogal-O" data-vogal="O">O</button>
+            <button class="vogal-btn" id="vogal-U" data-vogal="U">U</button>
+          </div>
+
+          <div class="nome-actions">
+            <button class="nome-btn-verificar" id="nome-btn-verificar" disabled>
+              🔍 Verificar!
+            </button>
+            <button class="nome-btn-recomecar" id="nome-btn-recomecar">
+              🔄 Outro Nome
+            </button>
+          </div>
+
+          <!-- Feedback Area -->
+          <div class="nome-feedback" id="nome-feedback"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== MATEMÁTICA BÁSICA SECTION ===== -->
+    <section class="section" id="section-matematica">
+      <h2 class="section-title">🔢 Matemática Básica</h2>
+      <p class="section-desc">Escolha o ano e pratique as operações matemáticas brincando!</p>
+
+      <!-- Hub: Year Selection -->
+      <div class="mat-hub" id="mat-hub">
+        <div class="mat-year-card" id="mat-year-1" data-year="1">
+          <div class="mat-year-icon">🌱</div>
+          <h3 class="mat-year-title">1º Ano</h3>
+          <p class="mat-year-desc">Adição e Subtração</p>
+          <div class="mat-year-ops">
+            <span class="mat-op-badge op-add">➕ Adição</span>
+            <span class="mat-op-badge op-sub">➖ Subtração</span>
+          </div>
+        </div>
+        <div class="mat-year-card" id="mat-year-2" data-year="2">
+          <div class="mat-year-icon">🚀</div>
+          <h3 class="mat-year-title">2º Ano</h3>
+          <p class="mat-year-desc">Multiplicação e Divisão</p>
+          <div class="mat-year-ops">
+            <span class="mat-op-badge op-mul">✖️ Multiplicação</span>
+            <span class="mat-op-badge op-div">➗ Divisão</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year View (shown after selecting a year) -->
+      <div class="mat-year-view" id="mat-year-view" style="display:none">
+        <button class="mat-btn-back" id="mat-btn-back-hub">← Voltar</button>
+        <h3 class="mat-view-title" id="mat-view-title">1º Ano</h3>
+
+        <!-- Operation Selector -->
+        <div class="mat-op-selector" id="mat-op-selector"></div>
+
+        <!-- Game Container -->
+        <div class="mat-game" id="mat-game" style="display:none">
+          <!-- Level Indicator -->
+          <div class="mat-level-bar">
+            <span class="mat-level-label" id="mat-level-label">Nível 1 — Fácil</span>
+            <div class="mat-level-dots" id="mat-level-dots">
+              <span class="mat-level-dot active"></span>
+              <span class="mat-level-dot"></span>
+              <span class="mat-level-dot"></span>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div class="mat-progress-bar">
+            <div class="mat-progress-fill" id="mat-progress-fill"></div>
+          </div>
+          <div class="mat-counter" id="mat-counter">1 / 10</div>
+
+          <!-- Question Card -->
+          <div class="mat-question-card" id="mat-question-card">
+            <div class="mat-operation-emoji" id="mat-operation-emoji">➕</div>
+            <div class="mat-operation-display" id="mat-operation-display">
+              <span class="mat-num" id="mat-num-a">3</span>
+              <span class="mat-operator" id="mat-operator">+</span>
+              <span class="mat-num" id="mat-num-b">4</span>
+              <span class="mat-equals">=</span>
+              <span class="mat-answer-box" id="mat-answer-box">?</span>
+            </div>
+          </div>
+
+          <!-- Answer Options -->
+          <div class="mat-options" id="mat-options"></div>
+
+          <!-- Feedback -->
+          <div class="mat-feedback" id="mat-feedback"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="mat-result" id="mat-result" style="display:none">
+          <div class="mat-result-emoji" id="mat-result-emoji">🏆</div>
+          <h3 class="mat-result-title" id="mat-result-title">Parabéns!</h3>
+          <p class="mat-result-score" id="mat-result-score">Você acertou 8 de 10</p>
+          <div class="mat-result-stars" id="mat-result-stars">⭐⭐⭐</div>
+          <div class="mat-result-actions">
+            <button class="mat-btn-replay" id="mat-btn-replay">🔄 Jogar Novamente</button>
+            <button class="mat-btn-next-level" id="mat-btn-next-level" style="display:none">⬆️ Próximo Nível</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div> <!-- /app-container -->
+
+  <!-- Letter Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-letter" id="modal-letter">A</div>
+      <div class="modal-emoji" id="modal-emoji">🐝</div>
+      <div class="modal-word" id="modal-word">Abelha</div>
+      <div class="modal-phonetic" id="modal-phonetic">Pronúncia: "á"</div>
+      <button class="modal-btn-speak" id="modal-btn-speak">
+        🔊 Ouvir Pronúncia
+      </button>
+    </div>
+  </div>
+
+  <!-- Voice Settings Modal -->
+  <div class="modal-overlay" id="voice-settings-overlay">
+    <div class="modal-content voice-settings-content">
+      <button class="modal-close" id="voice-settings-close">✕</button>
+      <h3 class="voice-settings-title">🔊 Configurações de Voz</h3>
+      <p class="voice-settings-subtitle">Escolha uma voz natural e ajuste a velocidade ao seu gosto! 🧒👧</p>
+
+      <!-- Quick Voice Presets -->
+      <div class="voice-presets" id="voice-presets">
+        <p class="voice-presets-label">⚡ Vozes Rápidas (mais naturais):</p>
+        <div class="voice-presets-row">
+          <button class="voice-preset-btn" id="preset-francisca" data-preset="francisca">
+            👩 Francisca<br><span>Neural · Feminina</span>
+          </button>
+          <button class="voice-preset-btn" id="preset-antonia" data-preset="antonia">
+            👩‍🦱 Antônia<br><span>Neural · Feminina</span>
+          </button>
+          <button class="voice-preset-btn" id="preset-daniel" data-preset="daniel">
+            👨 Daniel<br><span>Premium · Masculino</span>
+          </button>
+          <button class="voice-preset-btn" id="preset-leila" data-preset="leila">
+            🧕 Leila<br><span>Neural · Feminina</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label for="voice-select">🎙️ Todas as Vozes Disponíveis:</label>
+        <select id="voice-select" class="voice-select"></select>
+      </div>
+
+      <div class="setting-group">
+        <label for="voice-speed">⚡ Velocidade: <span class="range-val" id="voice-speed-val">0.95x</span></label>
+        <input type="range" id="voice-speed" min="0.5" max="1.5" step="0.05" value="0.95">
+      </div>
+
+      <div class="setting-group">
+        <label for="voice-pitch">🎵 Tom da Voz: <span class="range-val" id="voice-pitch-val">1.1x</span></label>
+        <input type="range" id="voice-pitch" min="0.5" max="1.5" step="0.05" value="1.1">
+      </div>
+
+      <div class="voice-test-box">
+        <button class="modal-btn-speak" id="btn-test-voice">
+          🔊 Testar Voz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

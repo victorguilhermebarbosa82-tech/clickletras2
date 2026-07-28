@@ -1,0 +1,35 @@
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   check.bat
+	new file:   debug_git.bat
+	new file:   do_push.bat
+	modified:   index.html
+	new file:   push_out.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   index.html
+	modified:   script.js
+	modified:   style.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	check_status.txt
+	status_out.txt
+	video (2).mp4
+
+commit f558d06e7c9d8728225bd2a092437e5a8b6366c4
+Author: Victor <seu@email.com>
+Date:   Sat Jul 25 19:31:06 2026 -0300
+
+    Atualizar textos descritivos Portugues e Matematica
+
+commit 9c7cb19bddc63d76294549270f533bb59efa39b2
+Author: Victor <seu@email.com>
+Date:   Fri Jul 24 19:12:08 2026 -0300
+
+    Initial commit - Click Letras project
+origin	https://github.com/victorguilhermebarbosa82-tech/clickletras.git (fetch)
+origin	https://github.com/victorguilhermebarbosa82-tech/clickletras.git (push)

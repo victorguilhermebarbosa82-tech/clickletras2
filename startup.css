@@ -1,0 +1,543 @@
+/* ==========================================================================
+   STARTUP FLOW (Splash, Start Button, Login & Welcome Screens)
+   ========================================================================== */
+
+.startup-flow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main, #f4f6f9);
+  overflow: hidden;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', sans-serif;
+}
+
+/* ==========================================================================
+   SPLASH SCREEN
+   ========================================================================== */
+.splash-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  overflow: hidden;
+  transition: opacity 1s ease-out;
+}
+
+/* Sky & Birds */
+.splash-sky {
+  position: absolute;
+  width: 100%; height: 60%;
+  top: 0; left: 0;
+  pointer-events: none;
+}
+.splash-cloud {
+  position: absolute;
+  font-size: 5rem;
+  opacity: 0.7;
+  filter: drop-shadow(0 5px 10px rgba(255,255,255,0.8));
+}
+.cloud-1 { top: 8%; left: -20%; animation: floatCloud 20s linear infinite; }
+.cloud-2 { top: 15%; right: -20%; animation: floatCloud 25s linear infinite reverse; }
+.cloud-3 { bottom: 10%; left: -20%; animation: floatCloud 22s linear infinite; }
+@keyframes floatCloud {
+  0% { transform: translateX(-20vw); }
+  100% { transform: translateX(120vw); }
+}
+.splash-bird {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: flyBird 8s linear infinite;
+  opacity: 0;
+}
+.bird-1 { top: 15%; animation-duration: 12s; }
+.bird-2 { top: 25%; animation-duration: 15s; animation-delay: 3s; }
+@keyframes flyBird {
+  0% { transform: translateX(-10vw) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(110vw) scale(1.2); opacity: 0; }
+}
+
+/* 3D Road */
+.splash-road-container {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40%;
+  perspective: 600px;
+  overflow: hidden;
+  background: #E0F6FF;
+}
+.splash-road {
+  position: absolute;
+  bottom: -40%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translateX(-50%) rotateX(75deg);
+  background: repeating-linear-gradient(0deg, 
+    #FF7675 0px, #FF7675 60px, 
+    #74B9FF 60px, #74B9FF 120px,
+    #55EFC4 120px, #55EFC4 180px,
+    #FFEAA7 180px, #FFEAA7 240px
+  );
+  animation: moveRoad 0.8s linear infinite;
+  box-shadow: inset 0 150px 150px #E0F6FF;
+}
+@keyframes moveRoad {
+  from { background-position: 0 0; }
+  to { background-position: 0 240px; }
+}
+
+/* Magic Elements */
+.splash-magic-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  perspective: 800px;
+}
+.magic-el {
+  position: absolute;
+  bottom: 25%;
+  font-size: 4rem;
+  font-weight: bold;
+  opacity: 0;
+  text-shadow: 2px 4px 10px rgba(0,0,0,0.15);
+  animation: flyTowardsCamera 3.5s linear forwards;
+  animation-delay: var(--d);
+}
+.magic-el.m-left { left: 15%; color: #FF7675; }
+.magic-el.m-right { right: 15%; color: #74B9FF; }
+@keyframes flyTowardsCamera {
+  0% { transform: translate3d(0, 0, -800px) scale(0.1); opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate3d(0, -400px, 400px) scale(3.5); opacity: 0; }
+}
+
+/* Logo Zoom Container */
+.splash-logo-container {
+  position: relative;
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0.1);
+  transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.splash-logo-container.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.splash-logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255, 209, 102, 0.6) 40%, transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  animation: auraGlow 2.5s ease-in-out infinite alternate;
+}
+
+/* Letter Assembly "Click Letras" */
+.splash-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.title-word {
+  display: inline-flex;
+}
+
+.splash-letter {
+  display: inline-block;
+  font-size: 3.8rem;
+  font-weight: 900;
+  text-shadow: 3px 4px 0px #ffffff, 0 8px 15px rgba(0,0,0,0.1);
+  opacity: 0;
+  animation: letterPopAssembly 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation-delay: calc(var(--l-idx) * 0.1s + 0.3s);
+}
+
+.lt-c1 { color: #FF7675; }
+.lt-l1 { color: #74B9FF; }
+.lt-i1 { color: #FDCB6E; }
+.lt-c2 { color: #06D6A0; }
+.lt-k1 { color: #A29BFE; }
+.lt-L1 { color: #EF476F; }
+.lt-e1 { color: #118AB2; }
+.lt-t1 { color: #FFD166; }
+.lt-r1 { color: #06D6A0; }
+.lt-a1 { color: #FD79A8; }
+.lt-s1 { color: #6C5CE7; }
+
+/* Floating Playful Icons */
+.splash-elements {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  pointer-events: none;
+}
+
+.splash-el {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+}
+
+.el-1 { top: 0%; left: -30px; animation: popIn 0.6s 0.8s forwards, floatSplash 4s ease-in-out infinite alternate; }
+.el-2 { top: -20px; right: -20px; animation: popIn 0.6s 1.0s forwards, floatSplash 3s ease-in-out infinite alternate-reverse; }
+.el-3 { bottom: 10px; left: -40px; animation: popIn 0.6s 1.2s forwards, floatSplash 4.5s ease-in-out infinite alternate; }
+.el-4 { bottom: -20px; right: -50px; animation: popIn 0.6s 1.4s forwards, floatSplash 3.5s ease-in-out infinite alternate-reverse; }
+.el-5 { top: 40%; left: -60px; animation: popIn 0.6s 1.6s forwards, floatSplash 4.2s ease-in-out infinite alternate; }
+.el-6 { top: 35%; right: -60px; animation: popIn 0.6s 1.8s forwards, floatSplash 3.8s ease-in-out infinite alternate-reverse; }
+
+/* Floating ABC Layer (spawned by JS) */
+.splash-abc-layer {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-abc {
+  position: absolute;
+  font-size: 2.2rem;
+  font-weight: 800;
+  opacity: 0.7;
+  animation: floatRandom 6s ease-in-out infinite alternate;
+  text-shadow: 2px 2px 0 white;
+}
+
+/* Keyframes */
+@keyframes letterPopAssembly {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.2) rotate(-180deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(15px) scale(1.25) rotate(15deg);
+  }
+  80% {
+    transform: translateY(-5px) scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes logoZoomFloat {
+  0% { transform: scale(0.8) translateY(0); }
+  50% { transform: scale(1.1) translateY(-10px) rotate(3deg); }
+  100% { transform: scale(1.05) translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes auraGlow {
+  0% { opacity: 0.4; transform: scale(0.95); }
+  100% { opacity: 0.9; transform: scale(1.2); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100vw + 100px)); }
+}
+
+@keyframes floatMascot {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@keyframes floatSplash {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(6deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rainbowPulse {
+  0% { transform: translateX(-50%) scale(0.95); opacity: 0.2; }
+  100% { transform: translateX(-50%) scale(1.1); opacity: 0.35; }
+}
+
+@keyframes floatRandom {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-40px) rotate(20deg); }
+}
+
+
+
+/* ==========================================================================
+   LOGIN SCREEN
+   ========================================================================== */
+.login-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e0f2fe 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  transition: opacity 0.5s ease-in-out;
+  overflow: hidden;
+}
+
+.login-background-decor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.login-bg-el {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.6;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+.bg-el-1 { top: 10%; left: 10%; animation: floatSplash 4s ease-in-out infinite; }
+.bg-el-2 { top: 15%; right: 12%; animation: floatSplash 3.5s ease-in-out infinite alternate-reverse; }
+.bg-el-3 { bottom: 12%; left: 12%; animation: floatSplash 5s ease-in-out infinite alternate; }
+.bg-el-4 { bottom: 15%; right: 10%; animation: floatSplash 4.2s ease-in-out infinite; }
+.bg-el-5 { top: 45%; left: 5%; animation: floatCloud 28s linear infinite; }
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px 30px;
+  border-radius: 35px;
+  box-shadow: 0 25px 50px rgba(17, 138, 178, 0.18), 0 0 0 6px #ffd166;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  animation: bouncyCardEnter 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.login-mascot {
+  font-size: 4.5rem;
+  margin-bottom: 5px;
+  display: inline-block;
+  cursor: pointer;
+  animation: mascotWiggle 3s infinite;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.login-mascot:hover {
+  transform: scale(1.3) rotate(15deg);
+}
+
+.login-card h2 {
+  color: #ef476f;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+}
+
+.login-card p {
+  color: #4a5568;
+  margin-bottom: 25px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.login-input-container {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+#login-name-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  border: 4px solid #118ab2;
+  border-radius: 20px;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  color: #2d3748;
+  background: #f7fafc;
+  box-sizing: border-box;
+}
+
+#login-name-input:focus {
+  border-color: #ef476f;
+  background: #ffffff;
+  box-shadow: 0 0 0 6px rgba(239, 71, 111, 0.25);
+  transform: scale(1.02);
+}
+
+.login-input-sparkle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+#btn-login {
+  background: linear-gradient(135deg, #06d6a0 0%, #04b384 100%);
+  color: white;
+  border: none;
+  padding: 16px 30px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.2s;
+  box-shadow: 0 8px 0 #03805e, 0 15px 25px rgba(6, 214, 160, 0.3);
+  letter-spacing: 1px;
+}
+
+#btn-login:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 0 #03805e, 0 20px 30px rgba(6, 214, 160, 0.4);
+}
+
+#btn-login:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #03805e;
+}
+
+#btn-login:disabled {
+  background: #cbd5e0;
+  box-shadow: 0 8px 0 #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes mascotWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg) scale(1.05); }
+  75% { transform: rotate(10deg) scale(1.05); }
+}
+
+@keyframes bouncyCardEnter {
+  0% { transform: translateY(80px) scale(0.7); opacity: 0; }
+  80% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   WELCOME SCREEN
+   ========================================================================== */
+.welcome-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #118ab2 0%, #06d6a0 50%, #ffd166 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.welcome-balloons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.welcome-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 45px 35px;
+  border-radius: 40px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25), 0 0 0 8px #ffd166;
+  max-width: 520px;
+  width: 90%;
+  animation: welcomePop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-mascot {
+  font-size: 5.5rem;
+  margin-bottom: 15px;
+  animation: floatSplash 2s ease-in-out infinite alternate;
+  display: inline-block;
+}
+
+#welcome-message {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #ef476f;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.welcome-subtitle {
+  font-size: 1.2rem;
+  color: #118ab2;
+  font-weight: 700;
+}
+
+/* Floating Celebration Balloon Element */
+.celebration-balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 3.5rem;
+  animation: floatUpBalloon 4s ease-in-out forwards;
+}
+
+@keyframes floatUpBalloon {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0.9; }
+}
+
+@keyframes welcomePop {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
